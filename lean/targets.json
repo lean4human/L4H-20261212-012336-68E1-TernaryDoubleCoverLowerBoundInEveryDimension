@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012336-68E1-TernaryDoubleCoverLowerBoundInEveryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every dimension $d \\in \\mathbb{N}$, must every exact double cover of $\\{0,1,2\\}^{d}$ by proper sub-boxes use at least $2^{d}$ box occurrences? Equivalently, if $f(d)$ is the minimum number of occurrences in such a cover, is $f(d) \\ge 2^{d}$ for every $d$?",
+          "title": "The ternary double-cover lower-bound conjecture in every dimension",
+          "value": "The conjecture asks whether the lower bound on the number of boxes in a partition still holds when each point must be covered exactly twice in a ternary box of arbitrary dimension."
+        },
+        "zh": {
+          "statement": "对每个维数 $d\\in\\mathbb{N}$，用真子盒恰好二重覆盖 $\\{0,1,2\\}^{d}$，是否至少需要 $2^{d}$ 个盒的出现项？等价地，设 $f(d)$ 为这种覆盖的最少盒出现数，是否对每个 $d$ 都有 $f(d)\\ge 2^{d}$？",
+          "title": "任意维数的三元离散盒二重覆盖下界猜想",
+          "value": "这个猜想问，若要求任意维数的三元离散盒中每个点恰好被覆盖两次，划分定理给出的盒数下界是否依然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Patrick White"
+        ],
+        "locator": "Question One dot Two on page two and the conjecture in Section Nine on page nine, with Definition One dot One on page one.",
+        "path": "README.md",
+        "prior_credit": "Patrick White states the ternary conjecture. He attributes the broader uniform-cover question to Imre Leader, Luka Milićević, and Ta Sheng Tan, and cites Bucić, Lidický, Long, and Wagner and the PatternBoost authors for restatements about double covers. Trureturing proved the dimension-six threshold in the previously registered problem.",
+        "revision": "aef9647307e373d844df30ab72d01ae5c8953a9d",
+        "sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f"
+      },
+      "state": "preparing",
+      "target_digest": "d450d7a363f8cea22d086e1a8a8a81193ed5d98e6c939f7db5174ede8919e321"
+    }
+  }
 }
