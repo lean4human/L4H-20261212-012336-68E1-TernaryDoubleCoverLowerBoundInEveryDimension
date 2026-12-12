@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension zero the coordinate set is empty and the Cartesian power has one point, the unique empty tuple.",
+      "clause": "dimension-and-ambient",
+      "conclusion": "The question asserts the same lower-bound direction at every dimension, with the dimension as the exponent of two.",
+      "definitions": "The point type is the family of symbols in Fin three indexed by Fin d, giving the ternary Cartesian power.",
+      "dependencies": "Natural numbers, finite coordinate types and finite products are provided by Mathlib. The dimension binder adds no theorem premise.",
+      "hypotheses": "The ambient cube is fixed by the dimension and alphabet. The covering premise then applies to every point in that cube.",
+      "nonvacuity": "Every tuple forms a singleton product box when its coordinate sides are singletons. Taking two copies of each gives a cover.",
+      "quantifiers": "Every natural number is allowed as the dimension, and the cover and point binders are scoped inside that dimension.",
+      "scope_and_credit": "White states the ternary specialization in Question One dot Two and affirms the conjecture in Section Nine, with earlier uniform-cover credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In positive dimension every side has one or two elements. The empty side family in dimension zero satisfies its coordinate conditions and contains the empty tuple.",
+      "clause": "proper-box-and-product",
+      "conclusion": "The lower bound concerns products of these sides. Membership in the product is interpreted by the finite product of the side sets.",
+      "definitions": "The side at each coordinate is a finite set of ternary symbols. Nonemptiness and inequality to the full alphabet make it a proper nonempty subset.",
+      "dependencies": "The subtype uses Mathlib finite sets and their full set. The product queried in the covering premise is the Mathlib finite Cartesian product.",
+      "hypotheses": "Only boxes satisfying both side restrictions in all coordinates belong to the subtype from which covers are formed.",
+      "nonvacuity": "One can choose a singleton side at each coordinate. Such choices produce proper boxes and realize all singleton point boxes.",
+      "quantifiers": "The condition on the side family holds separately at each coordinate in the dimension under consideration.",
+      "scope_and_credit": "White gives the side-by-side definition in subsection One dot One. The same restriction applies throughout the ternary conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset is among the quantified collections. Its point counts are zero, so it cannot cover the inhabited ternary product exactly twice.",
+      "clause": "finite-multiset-and-size",
+      "conclusion": "The lower bound applies to the total number of occurrences. Two copies of the same box contribute twice to this number.",
+      "definitions": "A multiset records the occurrences of each box. Its cardinality adds the multiplicities of all boxes.",
+      "dependencies": "Mathlib Multiset supplies finite occurrence counting and cardinality. The target adds neither a distinctness premise nor a choice of ordering.",
+      "hypotheses": "The entries are proper by their type. Exact coverage of the ambient cube is the implication premise for that multiset.",
+      "nonvacuity": "Repeated boxes are allowed. Two copies of each singleton point box give a finite cover in each dimension.",
+      "quantifiers": "The target takes every finite multiset of proper boxes at the fixed dimension and tests its exact covering property.",
+      "scope_and_credit": "The finite multiset and occurrence convention are stated in White’s Definition One dot One, including its explicit multiplicity parenthesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique zero-dimensional tuple lies in the unique empty product. The equality thus fixes its box multiplicity at two.",
+      "clause": "exact-double-coverage",
+      "conclusion": "Only a multiset with this pointwise equality must meet the lower bound on its total number of occurrences.",
+      "definitions": "The finite product membership test holds precisely when the coordinate symbols of the tuple all belong to their respective sides.",
+      "dependencies": "Mathlib finite product membership and the multiset predicate count give point membership and exact occurrence multiplicity.",
+      "hypotheses": "The count of occurrences whose product contains a given tuple equals two. This excludes both below-two coverage and coverage above two.",
+      "nonvacuity": "In the doubled singleton partition, each tuple belongs to the two copies of its own product and to no other product.",
+      "quantifiers": "The equality is required for each ternary tuple of the fixed dimension in the very same multiset.",
+      "scope_and_credit": "White’s Definition One dot One explicitly requires coverage exactly twice. The earlier uniform-cover question also allows other positive multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the only valid count is two and the power of two is one, so the natural-number convention adds a valid boundary case.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The minimum is at least the power of two exactly when every attainable count is at least that power. The Lean inequality gives this universal bound.",
+      "definitions": "The paper minimizes over the nonempty collection of attainable natural-number occurrence counts. Multiset cardinality is each attainable count.",
+      "dependencies": "The target uses natural-number exponentiation and multiset cardinality. The equivalence to the minimum uses nonemptiness and natural-number well-ordering.",
+      "hypotheses": "Each counted collection has proper sides and exact multiplicity two. The power on the left uses the dimension of that same collection.",
+      "nonvacuity": "The finite doubled singleton cover supplies an attainable count in every dimension. Well-ordering of natural numbers then supplies a minimum.",
+      "quantifiers": "The bound is universal over dimensions and over all proper-box multisets satisfying exact double coverage.",
+      "scope_and_credit": "White’s Question One dot Two and Section Nine concern this bound in every dimension. Trureturing’s cited proof establishes the specialization to six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27e89eeeebc8d617388655515fbfc6e1e9170cdb2058c942447dc820ba23385d",
+  "repository": "lean4human/L4H-20261212-012336-68E1-TernaryDoubleCoverLowerBoundInEveryDimension",
+  "reviewer_operation": "site-review-3lgCH2nG3i8fodnQtYSJjG2nF9fAAZxD5aubdAjv3ZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "White’s subsection One dot One and Definition One dot One fix the alphabet, proper Cartesian products, finite multisets, exact multiplicity and minimum size. Question One dot Two and Section Nine fix the universal dimension quantifier and the lower-bound direction. The frozen statement covers each of these conditions. The doubled singleton partition gives a finite exact double cover in every dimension, making the universal inequality equivalent to the bound on the minimum. The zero-dimensional extension satisfies the inequality directly. The historical references identify the broader question, earlier double-cover formulations and the verified dimension-six specialization.",
+  "source_digest": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f",
+  "target_id": "proposition"
+}

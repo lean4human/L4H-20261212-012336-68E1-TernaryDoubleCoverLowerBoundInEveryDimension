@@ -24,6 +24,30 @@
           "value": "这个猜想问，若要求任意维数的三元离散盒中每个点恰好被覆盖两次，划分定理给出的盒数下界是否依然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "At dimension zero there is one empty tuple and a unique empty product. The only exact double cover repeats that box twice, which satisfies the lower bound of one.",
+        "correspondence": {
+          "conclusion": "The number of occurrences of every exact double cover is at least two raised to the dimension, in agreement with the lower bound on the minimum.",
+          "correspondence": "The target models points as finite ternary tuples, boxes as admissible finite side families and membership by the finite Cartesian product. A predicate count gives each point’s coverage and multiset cardinality gives the size.",
+          "definitions": "A proper box is the Cartesian product of nonempty proper subsets of the ternary alphabet. The cover is a finite multiset of these boxes, and the size counts occurrences.",
+          "hypotheses": "The coordinate restrictions hold for every box and every coordinate. Each ambient point must occur in exactly two boxes of the multiset with repetitions counted.",
+          "reviewer": "site-review-3lgCH2nG3i8fodnQtYSJjG2nF9fAAZxD5aubdAjv3ZQ",
+          "scope": "The alphabet remains ternary and the coverage multiplicity is exactly two across all natural-number dimensions. The fixed prior proof treats dimension six.",
+          "source_statement": "Question One dot Two asks whether the minimum size of an exact ternary double cover is at least two raised to the dimension in every dimension. White states the affirmative conjecture in Sections One and Nine."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite tuples, finite sets, Cartesian products, multisets and natural-number arithmetic. The statement has no dependency on an external proof.",
+        "domains": "The dimension ranges over the natural numbers. Its coordinates are indexed by Fin d, and Fin three supplies the symbols zero, one and two. Covers are finite multisets of the resulting proper boxes.",
+        "evidence": {
+          "audit_sha256": "015a3aff8735457ddf1257b801bdfe4f5eb28525931e1a58bec36dfc88cdcb4c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27e89eeeebc8d617388655515fbfc6e1e9170cdb2058c942447dc820ba23385d"
+        },
+        "nonvacuity": "Every point is a singleton product box, and the ambient cube is finite. Doubling the singleton partition gives an exact double cover and ensures that the minimum exists in every dimension.",
+        "preparer": "site-publication-aef9647307e373d844df30ab72d01ae5c8953a9d",
+        "reviewer": "site-review-3lgCH2nG3i8fodnQtYSJjG2nF9fAAZxD5aubdAjv3ZQ",
+        "source_sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f",
+        "target_digest": "d450d7a363f8cea22d086e1a8a8a81193ed5d98e6c939f7db5174ede8919e321"
+      },
       "source": {
         "authors": [
           "Patrick White"
@@ -34,7 +58,7 @@
         "revision": "aef9647307e373d844df30ab72d01ae5c8953a9d",
         "sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d450d7a363f8cea22d086e1a8a8a81193ed5d98e6c939f7db5174ede8919e321"
     }
   }
