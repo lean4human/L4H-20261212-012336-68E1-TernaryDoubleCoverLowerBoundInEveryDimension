@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every dimension $d \\in \\mathbb{N}$, must every exact double cover of $\\{0,1,2\\}^{d}$ by proper sub-boxes use at least $2^{d}$ box occurrences?",
+      "id": "dimension-and-ambient",
+      "lean_fragment": "∀ d : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proper sub-box is a Cartesian product $B=\\prod_{i=1}^{d} S_i$ with $\\varnothing\\ne S_i\\subsetneq\\{0,1,2\\}$ in every coordinate.",
+      "id": "proper-box-and-product",
+      "lean_fragment": "let ProperBox := { sides : Fin d → Finset (Fin 3) //\n      ∀ i : Fin d, (sides i).Nonempty ∧ sides i ≠ Finset.univ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cover is a finite multiset of such boxes. Every point of the ternary box belongs to exactly two occurrences, counting repeated boxes separately. The size of the cover counts all occurrences.",
+      "id": "finite-multiset-and-size",
+      "lean_fragment": "∀ boxes : Multiset ProperBox,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every point of the ternary box belongs to exactly two occurrences, counting repeated boxes separately.",
+      "id": "exact-double-coverage",
+      "lean_fragment": "∀ x : Fin d → Fin 3,\n        boxes.countP (fun box => x ∈ Fintype.piFinset box.val) = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, if $f(d)$ is the minimum number of occurrences in such a cover, is $f(d) \\ge 2^{d}$ for every $d$?",
+      "id": "universal-lower-bound",
+      "lean_fragment": "2 ^ d ≤ boxes.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aef9647307e373d844df30ab72d01ae5c8953a9d",
+  "reading": {
+    "en": {
+      "contribution": "The target records the lower-bound conjecture across all natural-number dimensions. Each admissible cover is a finite multiset of proper product boxes, and all repeated occurrences count both toward exact coverage and toward the total size.",
+      "credit": "Patrick White states the ternary conjecture in his 2026 preprint and attributes the question to Imre Leader, Luka Milićević, and Ta Sheng Tan, who asked the broader uniform-cover question. Bucić, Lidický, Long, and Wagner and the PatternBoost authors give earlier double-cover formulations. Trureturing established the specialization to dimension six.",
+      "motivation": "A partition of a ternary box into proper sub-boxes needs at least two raised to the dimension many boxes. Requiring every point to be covered exactly twice makes the parity count for partitions vanish. The conjecture asks whether the same lower bound survives.",
+      "statement": "For every dimension $d \\in \\mathbb{N}$, must every exact double cover of $\\{0,1,2\\}^{d}$ by proper sub-boxes use at least $2^{d}$ box occurrences? Equivalently, if $f(d)$ is the minimum number of occurrences in such a cover, is $f(d) \\ge 2^{d}$ for every $d$?",
+      "title": "The ternary double-cover lower-bound conjecture in every dimension"
+    },
+    "zh": {
+      "contribution": "冻结目标记录适用于所有自然数维数的覆盖下界猜想。可行覆盖由真子盒组成有限多重集，各次重复出现都计入逐点覆盖重数和盒的总出现数。",
+      "credit": "Patrick White 在二〇二六年预印本中陈述三元猜想，并把问题归功于提出较一般均匀覆盖问题的 Imre Leader、Luka Milićević 和 Ta Sheng Tan。Bucić、Lidický、Long 和 Wagner 以及 PatternBoost 作者较早讨论了二重覆盖版本。Trureturing 证明了六维特例。",
+      "motivation": "把三元离散盒划分为真子盒时，盒数至少是二的维数次幂。每个点恰好覆盖两次时，划分定理所用的奇偶计数失效。猜想问这一下界是否仍然成立。",
+      "statement": "对每个维数 $d\\in\\mathbb{N}$，用真子盒恰好二重覆盖 $\\{0,1,2\\}^{d}$，是否至少需要 $2^{d}$ 个盒的出现项？等价地，设 $f(d)$ 为这种覆盖的最少盒出现数，是否对每个 $d$ 都有 $f(d)\\ge 2^{d}$？",
+      "title": "任意维数的三元离散盒二重覆盖下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012336-68E1-TernaryDoubleCoverLowerBoundInEveryDimension",
+  "review_scope": {
+    "boundary_cases": "At dimension zero there is one empty tuple and a unique empty product. The only exact double cover repeats that box twice, which satisfies the lower bound of one.",
+    "correspondence": {
+      "conclusion": "The number of occurrences of every exact double cover is at least two raised to the dimension, in agreement with the lower bound on the minimum.",
+      "correspondence": "The target models points as finite ternary tuples, boxes as admissible finite side families and membership by the finite Cartesian product. A predicate count gives each point’s coverage and multiset cardinality gives the size.",
+      "definitions": "A proper box is the Cartesian product of nonempty proper subsets of the ternary alphabet. The cover is a finite multiset of these boxes, and the size counts occurrences.",
+      "hypotheses": "The coordinate restrictions hold for every box and every coordinate. Each ambient point must occur in exactly two boxes of the multiset with repetitions counted.",
+      "reviewer": "site-review-3lgCH2nG3i8fodnQtYSJjG2nF9fAAZxD5aubdAjv3ZQ",
+      "scope": "The alphabet remains ternary and the coverage multiplicity is exactly two across all natural-number dimensions. The fixed prior proof treats dimension six.",
+      "source_statement": "Question One dot Two asks whether the minimum size of an exact ternary double cover is at least two raised to the dimension in every dimension. White states the affirmative conjecture in Sections One and Nine."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite tuples, finite sets, Cartesian products, multisets and natural-number arithmetic. The statement has no dependency on an external proof.",
+    "domains": "The dimension ranges over the natural numbers. Its coordinates are indexed by Fin d, and Fin three supplies the symbols zero, one and two. Covers are finite multisets of the resulting proper boxes.",
+    "nonvacuity": "Every point is a singleton product box, and the ambient cube is finite. Doubling the singleton partition gives an exact double cover and ensures that the minimum exists in every dimension.",
+    "preparer": "site-publication-aef9647307e373d844df30ab72d01ae5c8953a9d",
+    "reviewer": "site-review-3lgCH2nG3i8fodnQtYSJjG2nF9fAAZxD5aubdAjv3ZQ",
+    "source_sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f",
+    "target_digest": "d450d7a363f8cea22d086e1a8a8a81193ed5d98e6c939f7db5174ede8919e321"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Patrick White"
+    ],
+    "locator": "Question One dot Two on page two and the conjecture in Section Nine on page nine, with Definition One dot One on page one.",
+    "path": "README.md",
+    "prior_credit": "Patrick White states the ternary conjecture. He attributes the broader uniform-cover question to Imre Leader, Luka Milićević, and Ta Sheng Tan, and cites Bucić, Lidický, Long, and Wagner and the PatternBoost authors for restatements about double covers. Trureturing proved the dimension-six threshold in the previously registered problem.",
+    "revision": "aef9647307e373d844df30ab72d01ae5c8953a9d",
+    "sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f"
+  },
+  "source_digest": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f",
+  "sources": {
+    "README.md": {
+      "sha256": "8f8344cf6a6bf8fbbde9fad763ca8525b6a43f18968819ff2630796ed2fbb68f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ,\n    let ProperBox := { sides : Fin d → Finset (Fin 3) //\n      ∀ i : Fin d, (sides i).Nonempty ∧ sides i ≠ Finset.univ }\n    ∀ boxes : Multiset ProperBox,\n      (∀ x : Fin d → Fin 3,\n        boxes.countP (fun box => x ∈ Fintype.piFinset box.val) = 2) →\n      2 ^ d ≤ boxes.card\n",
+    "state": "preparing",
+    "target_digest": "d450d7a363f8cea22d086e1a8a8a81193ed5d98e6c939f7db5174ede8919e321"
+  },
+  "target_id": "proposition"
+}
